@@ -1,0 +1,62 @@
+{
+  "specVersion": "open-agentic-web/1.0",
+  "site": {
+    "id": "agentmesh-civic",
+    "name": "AgentMesh Civic",
+    "tagline": "Decentralized in-browser multi-agent community triage across clinic, pharmacy & accessible transit",
+    "runtime": "browser-esm-v1",
+    "corsEnabled": true,
+    "nandaIndex": {
+      "did": "did:nanda:web:agentmesh-civic",
+      "registry": "https://nanda.media.mit.edu/index",
+      "attestationDigest": "sha256:9f82b1c4e71a0d6e4c19a7e2f8015a4b88e23f7b14a9a3c5e1092b4c77f0112a",
+      "verifiedPeers": [
+        "clinic-slot-finder",
+        "pharmacy-stock-checker",
+        "transport-route-agent"
+      ]
+    }
+  },
+  "otariPolicy": {
+    "gateway": "mozilla-otari-v1",
+    "defaultModelTier": "open-weight-8b",
+    "escalationModelTier": "frontier-reasoning",
+    "preDebitEnforcement": true,
+    "defaultTokenBudget": 1800
+  },
+  "frontAgent": "civic-triage-router",
+  "agents": [
+    {
+      "id": "civic-triage-router",
+      "role": "Front Coordinator",
+      "modelTier": "open-weight-8b",
+      "maxTokensPerCall": 420,
+      "capabilities": ["intent_routing", "otari_budget_guard", "multi_peer_synthesis"],
+      "peers": ["clinic-slot-finder", "pharmacy-stock-checker", "transport-route-agent"]
+    },
+    {
+      "id": "clinic-slot-finder",
+      "role": "Community Clinic Specialist",
+      "modelTier": "open-weight-8b",
+      "maxTokensPerCall": 360,
+      "capabilities": ["urgent_slot_lookup", "pediatric_triage_intake"],
+      "mcpTools": ["lookup_clinic_slots"]
+    },
+    {
+      "id": "pharmacy-stock-checker",
+      "role": "24h Pharmacy Verifier",
+      "modelTier": "open-weight-8b",
+      "maxTokensPerCall": 340,
+      "capabilities": ["rx_inventory_check", "generic_alternative_lookup"],
+      "mcpTools": ["check_pharmacy_inventory"]
+    },
+    {
+      "id": "transport-route-agent",
+      "role": "Accessible Transit Planner",
+      "modelTier": "frontier-reasoning",
+      "maxTokensPerCall": 480,
+      "capabilities": ["step_free_route", "night_shuttle_dispatch"],
+      "mcpTools": ["plan_accessible_route"]
+    }
+  ]
+}
