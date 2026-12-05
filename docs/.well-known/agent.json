@@ -1,0 +1,12 @@
+{
+  "specVersion": "open-agentic-web/1.0",
+  "manifestUrl": "/agent-manifest.json",
+  "frontAgent": "civic-triage-router",
+  "nandaDid": "did:nanda:web:agentmesh-civic",
+  "otariGateway": "mozilla-otari-v1",
+  "capabilities": [
+    "lookup_clinic_slots",
+    "check_pharmacy_inventory",
+    "plan_accessible_route"
+  ]
+}
